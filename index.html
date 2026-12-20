@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body data-bs-spy="scroll" data-bs-target="#navbarSenja" data-bs-offset="80" tabindex="0">
-    <!-- Navbar -->
     <nav id="navbarSenja" class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
       <div class="container">
         <a class="navbar-brand fw-bold" href="#home">Kopi Senja</a>
@@ -33,7 +32,6 @@
       </div>
     </nav>
 
-    <!-- Jumbotron -->
     <header id="home" class="jumbotron-senja text-center">
       <div class="container pb-4">
         <img src="img/logo.png" alt="Logo Kopi Senja" class="logo-senja mb-3" />
@@ -46,7 +44,6 @@
       </svg>
     </header>
 
-    <!-- Daftar Menu -->
     <section id="daftar-menu" class="section-senja bg-white">
       <div class="container">
         <h2 class="text-center fw-bold mb-4">Daftar Menu</h2>
@@ -82,7 +79,6 @@
       </div>
     </section>
 
-    <!-- Layanan Kami -->
     <section id="layanan" class="section-senja bg-white pt-0">
       <div class="container">
         <h2 class="text-center fw-bold mb-4">Layanan Kami</h2>
@@ -155,7 +151,6 @@
       </div>
     </section>
 
-    <!-- Kontak Kami -->
     <section id="kontak" class="bg-senja pt-5">
       <div class="container pb-5">
         <h2 class="text-center fw-bold mb-4">Kontak Kami</h2>
@@ -184,22 +179,17 @@
       </svg>
     </section>
 
-    <!-- Footer -->
     <footer class="bg-dark text-white text-center py-4">
       <div class="container">
         <small>&copy; 2026 Kopi Senja. All rights reserved.</small>
       </div>
     </footer>
 
-    <!-- Tombol Kembali ke Atas -->
     <button id="btn-top" type="button" class="btn btn-dark" aria-label="Kembali ke atas">&uarr;</button>
-
-    <!-- Target submit tersembunyi agar tidak kena blokir CORS fetch -->
     <iframe name="hidden_iframe" id="hidden_iframe" style="display: none"></iframe>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-      // Alert form kontak
       const formKontak = document.getElementById("formKontak");
       if (formKontak) {
         formKontak.addEventListener("submit", (e) => {
@@ -210,27 +200,37 @@
         });
       }
 
-      // Tangani submit form pemesanan lewat hidden_iframe
-      function pasangFeedbackForm(formId, pesanSukses) {
-        const form = document.getElementById(formId);
-        if (!form) return;
-        const submitBtn = form.querySelector('button[type="submit"]');
+      const iframe = document.getElementById("hidden_iframe");
+      let activeForm = null;
+      let activeMsg = "";
 
-        form.addEventListener("submit", () => {
-          if (submitBtn) submitBtn.disabled = true;
-          setTimeout(() => {
-            alert(pesanSukses);
-            form.reset();
-            if (submitBtn) submitBtn.disabled = false;
-          }, 1200);
+      if (iframe) {
+        iframe.addEventListener("load", () => {
+          if (!activeForm) return;
+          const btn = activeForm.querySelector('button[type="submit"]');
+          alert(activeMsg);
+          activeForm.reset();
+          if (btn) btn.disabled = false;
+          activeForm = null;
+          activeMsg = "";
         });
       }
 
-      pasangFeedbackForm("formAcara", "Data pesanan acara berhasil terkirim!");
-      pasangFeedbackForm("formOnline", "Data pesanan online berhasil terkirim!");
-      pasangFeedbackForm("formStall", "Data sewa stall pernikahan berhasil terkirim!");
+      function bindIframeForm(formId, msg) {
+        const form = document.getElementById(formId);
+        if (!form) return;
+        form.addEventListener("submit", () => {
+          const btn = form.querySelector('button[type="submit"]');
+          if (btn) btn.disabled = true;
+          activeForm = form;
+          activeMsg = msg;
+        });
+      }
 
-      // Tombol kembali ke atas & tutup menu collapse di mobile
+      bindIframeForm("formAcara", "Data pesanan acara berhasil terkirim!");
+      bindIframeForm("formOnline", "Data pesanan online berhasil terkirim!");
+      bindIframeForm("formStall", "Data sewa stall pernikahan berhasil terkirim!");
+
       const btnTop = document.getElementById("btn-top");
       window.addEventListener("scroll", () => {
         if (btnTop) btnTop.style.display = window.scrollY > 300 ? "block" : "none";
