@@ -1,0 +1,70 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+
+.jumbotron-senja {
+  background-color: #f3e5d8;
+  padding-top: 100px;
+}
+
+.logo-senja {
+  width: 190px;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.section-senja {
+  padding: 72px 0;
+}
+
+.bg-senja {
+  background-color: #f3e5d8;
+}
+
+.card {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.12);
+}
+
+#btn-top {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1050;
+  display: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+}
+
+@media (max-width: 768px) {
+  .jumbotron-senja {
+    padding-top: 84px;
+  }
+
+  .logo-senja {
+    width: 150px;
+    height: 150px;
+  }
+
+  .jumbotron-senja h1 {
+    font-size: 2rem;
+  }
+}
