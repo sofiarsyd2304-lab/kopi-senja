@@ -22,7 +22,7 @@
               <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Layanan</a>
               <ul class="dropdown-menu dropdown-menu-dark">
                 <li><a class="dropdown-item" href="#pemesanan-acara">Pemesanan Acara</a></li>
-                <li><a class="nav-link dropdown-item" href="#pemesanan-online">Pemesanan Online</a></li>
+                <li><a class="dropdown-item" href="#pemesanan-online">Pemesanan Online</a></li>
                 <li><a class="dropdown-item" href="#sewa-stall">Sewa Stall Pernikahan</a></li>
               </ul>
             </li>
@@ -89,10 +89,10 @@
         <div class="row g-4">
           <div class="col-md-4" id="pemesanan-acara">
             <div class="card border-dark h-100">
-              <div class="card-body">
+              <div class="card-body d-flex flex-column">
                 <h5 class="card-title fw-bold">Pemesanan Acara</h5>
                 <p class="card-text">Paket kopi untuk seminar, rapat kantor, ulang tahun, dan komunitas.</p>
-                <form id="formAcara">
+                <form id="formAcara" class="mt-auto">
                   <input type="hidden" name="sheetName" value="Pemesanan Acara" />
                   <input type="text" name="nama" class="form-control mb-2" placeholder="Nama Lengkap" required />
                   <input type="text" name="jenis_acara" class="form-control mb-2" placeholder="Jenis Acara" required />
@@ -107,10 +107,10 @@
 
           <div class="col-md-4" id="pemesanan-online">
             <div class="card border-dark h-100">
-              <div class="card-body">
+              <div class="card-body d-flex flex-column">
                 <h5 class="card-title fw-bold">Pemesanan Online</h5>
                 <p class="card-text">Pesan minuman favoritmu lebih cepat untuk diambil atau diantar.</p>
-                <form id="formOnline">
+                <form id="formOnline" class="mt-auto">
                   <input type="hidden" name="sheetName" value="Pemesanan Online" />
                   <input type="text" name="nama" class="form-control mb-2" placeholder="Nama Lengkap" required />
                   <select name="menu" class="form-select mb-2" required>
@@ -132,9 +132,22 @@
 
           <div class="col-md-4" id="sewa-stall">
             <div class="card border-dark h-100">
-              <div class="card-body">
+              <div class="card-body d-flex flex-column">
                 <h5 class="card-title fw-bold">Sewa Stall Pernikahan</h5>
-                <p class="card-text">Layanan *coffee bar* estetik lengkap dengan barista untuk acara spesial.</p>
+                <p class="card-text">Layanan <em>coffee bar</em> estetik lengkap dengan barista untuk acara spesial.</p>
+                <form id="formStall" class="mt-auto">
+                  <input type="hidden" name="sheetName" value="Sewa Stall Pernikahan" />
+                  <input type="text" name="nama" class="form-control mb-2" placeholder="Nama Lengkap" required />
+                  <input type="date" name="tanggal" class="form-control mb-2" required />
+                  <input type="text" name="lokasi" class="form-control mb-2" placeholder="Lokasi / Gedung Acara" required />
+                  <select name="paket" class="form-select mb-2" required>
+                    <option value="Paket 100 Cup">Paket 100 Cup</option>
+                    <option value="Paket 250 Cup">Paket 250 Cup</option>
+                    <option value="Paket 500 Cup">Paket 500 Cup</option>
+                  </select>
+                  <input type="text" name="whatsapp" class="form-control mb-2" placeholder="Nomor WhatsApp" required />
+                  <button type="submit" class="btn btn-dark w-100">Ajukan Sewa Stall</button>
+                </form>
               </div>
             </div>
           </div>
@@ -213,6 +226,7 @@
 
       kirimForm("formAcara");
       kirimForm("formOnline");
+      kirimForm("formStall");
 
       // Tombol kembali ke atas & tutup menu collapse di mobile
       const btnTop = document.getElementById("btn-top");
