@@ -194,8 +194,9 @@
       if (formKontak) {
         formKontak.addEventListener("submit", (e) => {
           e.preventDefault();
-          const nama = document.getElementById("namaKontak").value.trim() || "Kak";
-          alert(`Terima kasih, ${nama}! Pesan Anda telah kami terima.`);
+          const namaInput = document.getElementById("namaKontak");
+          const nama = namaInput ? namaInput.value.trim() : "";
+          alert("Terima kasih, " + (nama || "Kak") + "! Pesan Anda telah kami terima.");
           formKontak.reset();
         });
       }
